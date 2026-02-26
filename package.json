@@ -1,0 +1,69 @@
+{
+  "name": "jsonl-pretty-editor",
+  "displayName": "JSONL Pretty Editor",
+  "description": "View and edit JSONL files with pretty-printed, syntax-highlighted JSON — saves back as proper JSONL.",
+  "version": "0.1.1",
+  "publisher": "JasonHeld",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Formatters"
+  ],
+  "keywords": [
+    "jsonl",
+    "json lines",
+    "ndjson",
+    "pretty print",
+    "editor"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "jsonlPrettyEditor.editor",
+        "displayName": "JSONL Pretty Editor",
+        "selector": [
+          {
+            "filenamePattern": "*.jsonl"
+          },
+          {
+            "filenamePattern": "*.ndjson"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "jsonlPrettyEditor.openWithPrettyEditor",
+        "title": "Open with JSONL Pretty Editor"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap",
+    "build:webview": "esbuild src/webview/webviewMain.ts --bundle --outfile=dist/webview.js --format=iife --platform=browser --sourcemap",
+    "build:all": "npm run build && npm run build:webview",
+    "watch": "npm run build -- --watch & npm run build:webview -- --watch",
+    "package": "npx @vscode/vsce package --no-dependencies",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.80.0",
+    "@vscode/vsce": "^2.24.0",
+    "esbuild": "^0.20.0",
+    "typescript": "^5.4.0"
+  },
+  "dependencies": {
+    "@codemirror/lang-json": "^6.0.0",
+    "@codemirror/state": "^6.0.0",
+    "@codemirror/view": "^6.0.0",
+    "@lezer/highlight": "^1.2.3",
+    "codemirror": "^6.0.0"
+  }
+}
